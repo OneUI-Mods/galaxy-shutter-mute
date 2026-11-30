@@ -15,8 +15,8 @@ android {
         applicationId = "net.ryuya.dev.galaxyshutter.mute"
         minSdk = 21
         targetSdk = 21 // Galaxy端末のCSCキーへアクセスするため意図的に低く設定
-        versionCode = 4
-        versionName = "1.1.2"
+        versionCode = 5
+        versionName = "1.1.3"
     }
 
     buildTypes {

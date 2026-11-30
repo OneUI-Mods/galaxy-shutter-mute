@@ -9,6 +9,9 @@
     <string name="shutter_sound_on_hint">カメラシャッター時に音が鳴ります</string>
     <string name="shutter_sound_off_hint">カメラシャッター時に音が鳴りません</string>
 
+    <string name="shutter_sound_unavailable">シャッター音の設定を読み取れません</string>
+    <string name="shutter_sound_update_failed">シャッター音の設定を変更できませんでした。</string>
+
     <!-- 権限案内画面 -->
     <string name="permission_required_title">Managerアプリが必要です</string>
     <string name="permission_required_message">WRITE_SECURE_SETTINGS 権限が付与されていません。\n\n「Galaxy Shutter Mute Manager」アプリを使用して本アプリをインストールすると、自動的に権限が付与されます。</string>

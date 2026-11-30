@@ -81,8 +81,12 @@ class ShutterViewModel(context: Context) : ViewModel() {
         val current = _uiState.value.isShutterSoundEnabled ?: return
         val newValue = !current
         val success = shutterManager.setShutterSoundEnabled(newValue)
-        if (success) {
-            _uiState.update { it.copy(isShutterSoundEnabled = newValue) }
+        _uiState.update {
+            if (success) {
+                it.copy(isShutterSoundEnabled = newValue, updateFailed = false)
+            } else {
+                it.copy(updateFailed = true)
+            }
         }
     }
 
@@ -114,6 +118,7 @@ data class ShutterUiState(
     val permissionState: PermissionState = PermissionState.Checking,
     val isShutterSoundEnabled: Boolean? = null,
     val isLoading: Boolean = true,
+    val updateFailed: Boolean = false,
 )
 
 /** 権限の状態を表す sealed class */

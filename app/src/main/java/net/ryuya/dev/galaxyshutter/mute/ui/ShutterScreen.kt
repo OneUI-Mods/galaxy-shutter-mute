@@ -33,7 +33,14 @@ fun ShutterScreen(
     uiState: ShutterUiState,
     onToggle: () -> Unit
 ) {
-    val isSoundOn = uiState.isShutterSoundEnabled ?: true
+    val isSoundOn = uiState.isShutterSoundEnabled == true
+    val statusText = when (uiState.isShutterSoundEnabled) {
+        true -> stringResource(R.string.shutter_sound_on)
+        false -> stringResource(R.string.shutter_sound_off)
+        null -> stringResource(
+            if (uiState.isLoading) R.string.permission_checking_title else R.string.shutter_sound_unavailable
+        )
+    }
 
     // アイコンとグラデーションをトグル状態に応じてアニメーション
     val iconColor by animateColorAsState(
@@ -92,8 +99,7 @@ fun ShutterScreen(
             ) {
                 Icon(
                     imageVector = if (isSoundOn) Icons.Rounded.VolumeUp else Icons.Rounded.VolumeOff,
-                    contentDescription = if (isSoundOn) stringResource(R.string.shutter_sound_on)
-                    else stringResource(R.string.shutter_sound_off),
+                    contentDescription = null,
                     modifier = Modifier
                         .size(80.dp)
                         .scale(iconScale),
@@ -105,8 +111,7 @@ fun ShutterScreen(
 
             // 状態テキスト
             Text(
-                text = if (isSoundOn) stringResource(R.string.shutter_sound_on)
-                else stringResource(R.string.shutter_sound_off),
+                text = statusText,
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = if (isSoundOn) MaterialTheme.colorScheme.primary
@@ -117,13 +122,16 @@ fun ShutterScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text(
-                text = if (isSoundOn) stringResource(R.string.shutter_sound_on_hint)
-                else stringResource(R.string.shutter_sound_off_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
+            if (uiState.isShutterSoundEnabled != null) {
+                Text(
+                    text = stringResource(
+                        if (isSoundOn) R.string.shutter_sound_on_hint else R.string.shutter_sound_off_hint
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
 
             Spacer(modifier = Modifier.height(48.dp))
 
@@ -158,6 +166,7 @@ fun ShutterScreen(
                     }
                     Switch(
                         checked = isSoundOn,
+                        enabled = uiState.isShutterSoundEnabled != null && !uiState.isLoading,
                         onCheckedChange = { onToggle() },
                         thumbContent = if (isSoundOn) {
                             {
@@ -173,6 +182,15 @@ fun ShutterScreen(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+
+            if (uiState.updateFailed && uiState.isShutterSoundEnabled != null) {
+                Text(
+                    text = stringResource(R.string.shutter_sound_update_failed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    textAlign = TextAlign.Center,
+                )
+            }
 
             // ローディング中のプログレス表示
             if (uiState.isLoading) {

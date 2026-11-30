@@ -9,6 +9,9 @@
     <string name="shutter_sound_on_hint">Sound plays when taking photos</string>
     <string name="shutter_sound_off_hint">Silent when taking photos</string>
 
+    <string name="shutter_sound_unavailable">Shutter sound setting unavailable</string>
+    <string name="shutter_sound_update_failed">Could not change the shutter sound setting.</string>
+
     <!-- 権限案内画面 -->
     <string name="permission_required_title">Manager App Required</string>
     <string name="permission_required_message">WRITE_SECURE_SETTINGS permission has not been granted.\n\nInstalling this app via \"Galaxy Shutter Mute Manager\" will automatically grant the permission.</string>

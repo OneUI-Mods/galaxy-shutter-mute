@@ -1,6 +1,5 @@
 package net.ryuya.dev.galaxyshutter.mute.settings
 
-import android.content.ContentResolver
 import android.content.Context
 import android.provider.Settings
 
@@ -29,16 +28,17 @@ class ShutterSettingsManager(private val context: Context) {
      * 現在のシャッター音の状態を返す
      * キーが存在しない場合は true（音あり）をデフォルトとする
      *
-     * @return シャッター音が ON の場合 true
+     * @return シャッター音が ON の場合 true。設定を読めない場合は null。
      */
-    fun isShutterSoundEnabled(): Boolean {
-        val value = Settings.System.getInt(
-            context.contentResolver,
-            SHUTTER_SOUND_KEY,
-            VALUE_SOUND_ON  // キーが存在しない場合のデフォルト値
-        )
-        return value == VALUE_SOUND_ON
-    }
+    fun isShutterSoundEnabled(): Boolean? =
+        try {
+            Settings.System.getInt(context.contentResolver, SHUTTER_SOUND_KEY, VALUE_SOUND_ON) ==
+                VALUE_SOUND_ON
+        } catch (_: SecurityException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
 
     /**
      * シャッター音の状態を設定する
@@ -54,9 +54,9 @@ class ShutterSettingsManager(private val context: Context) {
                 SHUTTER_SOUND_KEY,
                 if (enabled) VALUE_SOUND_ON else VALUE_SOUND_OFF
             )
-            true
-        } catch (e: SecurityException) {
-            // WRITE_SECURE_SETTINGS 権限がない場合に発生する
+        } catch (_: SecurityException) {
+            false
+        } catch (_: IllegalArgumentException) {
             false
         }
     }
