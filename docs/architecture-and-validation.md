@@ -5,4 +5,4 @@ READMEから分離した開発用の説明です。過去の測定値は対応�
 ## 技術スタック
 
 - **Kotlin** / **Jetpack Compose** / **Material 3**
-- `targetSdkVersion=21`（`csc_pref_camera_forced_shuttersound_key` へのアクセスに必要）
+- 1.2以降はtarget SDK 35、min SDK 24です。設定変更には利用者が許可したShizukuサービスを使用します。

@@ -32,3 +32,5 @@ Android実装は元からKotlinです。固定されていたGradle版のwrapper
 [変更内容と検証範囲](efficiency.md)を参照してください。
 
 [Build environment / ビルド環境](build-environment.md)
+
+Shizuku API 13.1.5のMITライセンスをAPKに同梱しています。

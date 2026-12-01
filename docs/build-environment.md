@@ -28,8 +28,8 @@ An unsigned release build is a validation artifact. Follow this repository's rel
 
 ## Compatibility notes / 互換性
 
-- The intentional targetSdk 21 and minSdk 21 are preserved. AndroidX versions are the newest verified compatible lines: Core 1.17.0, Lifecycle 2.9.4, Activity 1.11.0, Compose BOM 2025.11.01. Newer lines require Android 6.
-- シャッター設定キーへのアクセスに必要なtargetSdk 21を維持し、Android 5対応を失わないライブラリ構成にしています。
+- Version 1.2 uses target SDK 35, minimum SDK 24 and Shizuku API 13.1.5.
+- 1.2はtarget SDK 35、min SDK 24です。Shizuku API 13.1.5を使用します。
 
 ## Validation scope / 検証範囲
 
