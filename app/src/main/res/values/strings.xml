@@ -13,12 +13,12 @@
     <string name="shutter_sound_update_failed">Could not change the shutter sound setting.</string>
 
     <!-- 権限案内画面 -->
-    <string name="permission_required_title">Manager App Required</string>
-    <string name="permission_required_message">WRITE_SECURE_SETTINGS permission has not been granted.\n\nInstalling this app via \"Galaxy Shutter Mute Manager\" will automatically grant the permission.</string>
-    <string name="permission_adb_command_title">Or use ADB command to grant manually:</string>
-    <string name="permission_adb_command">adb shell pm grant net.ryuya.dev.galaxyshutter.mute android.permission.WRITE_SECURE_SETTINGS</string>
-    <string name="permission_copied">Copied to clipboard</string>
+    <string name="permission_required_title">Shizuku permission required</string>
     <string name="permission_checking_title">Checking permission…</string>
     <string name="permission_retry">Re-check Permission</string>
+    <string name="permission_required_message">Allow Galaxy Shutter Mute in Shizuku to change the shutter setting. You can review access in Shizuku.</string>
+    <string name="shizuku_stopped">Start Shizuku</string>
+    <string name="shizuku_start">Start Shizuku 13 or later, then return here.</string>
+    <string name="shizuku_authorize">Allow access</string>
 </resources>
 

@@ -7,3 +7,6 @@
 -keepclassmembers class * {
     @androidx.compose.runtime.Composable <methods>;
 }
+
+# Instantiated by the authorized Shizuku process.
+-keep class net.ryuya.dev.galaxyshutter.mute.settings.ShutterUserService { public <init>(android.content.Context); }

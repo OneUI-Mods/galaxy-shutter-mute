@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Galaxy Shutter Mute の AndroidManifest.xml
-    WRITE_SECURE_SETTINGS はシステム権限のため、Shizuku 経由で付与する
+    既存のManagerで導入できるよう、従来の権限宣言を維持する
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -14,8 +14,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
 
     <!--
-        WRITE_SECURE_SETTINGS: Settings.Systemの保護されたキーに書き込むために必要
-        通常はインストール後に Shizuku 経由で付与する
+        従来のManagerが導入時に付与する権限。設定変更には利用者がShizukuで許可したサービスを使う。
     -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
 
@@ -27,6 +26,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GalaxyShutterMute"
         android:localeConfig="@xml/locales_config">
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <activity
             android:name=".MainActivity"

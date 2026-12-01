@@ -41,14 +41,14 @@ fun GalaxyShutterApp() {
         Surface(color = MaterialTheme.colorScheme.background) {
             when (uiState.permissionState) {
                 // 権限 OK → メインのトグル画面を表示
-                is PermissionState.Granted -> {
+                PermissionState.Granted -> {
                     ShutterScreen(
                         uiState = uiState,
                         onToggle = viewModel::toggleShutterSound,
                     )
                 }
                 // 権限確認中 → ローディングを表示（ShutterScreen内でカバー）
-                is PermissionState.Checking -> {
+                PermissionState.Checking -> {
                     ShutterScreen(
                         uiState = uiState.copy(isLoading = true, isShutterSoundEnabled = null),
                         onToggle = {},
@@ -59,6 +59,7 @@ fun GalaxyShutterApp() {
                     PermissionScreen(
                         permissionState = uiState.permissionState,
                         onRetry = viewModel::checkStatusAndLoad,
+                        onAuthorize = viewModel::requestAccess,
                     )
                 }
             }

@@ -13,11 +13,11 @@
     <string name="shutter_sound_update_failed">シャッター音の設定を変更できませんでした。</string>
 
     <!-- 権限案内画面 -->
-    <string name="permission_required_title">Managerアプリが必要です</string>
-    <string name="permission_required_message">WRITE_SECURE_SETTINGS 権限が付与されていません。\n\n「Galaxy Shutter Mute Manager」アプリを使用して本アプリをインストールすると、自動的に権限が付与されます。</string>
-    <string name="permission_adb_command_title">または、ADB経由で手動付与してください:</string>
-    <string name="permission_adb_command">adb shell pm grant net.ryuya.dev.galaxyshutter.mute android.permission.WRITE_SECURE_SETTINGS</string>
-    <string name="permission_copied">クリップボードにコピーしました</string>
+    <string name="permission_required_title">Shizukuの許可が必要です</string>
     <string name="permission_checking_title">権限を確認中…</string>
     <string name="permission_retry">権限を再確認する</string>
+    <string name="permission_required_message">シャッター音の設定を変えるには、ShizukuでGalaxy Shutter Muteを許可してください。アクセスはShizukuで見直せます。</string>
+    <string name="shizuku_stopped">Shizukuを起動してください</string>
+    <string name="shizuku_start">Shizuku 13以降を起動して、この画面へ戻ってください。</string>
+    <string name="shizuku_authorize">アクセスを許可</string>
 </resources>

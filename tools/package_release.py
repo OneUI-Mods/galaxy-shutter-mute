@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "net.ryuya.dev.galaxyshutter.mute"
 NAME = "GalaxyShutterMute"
 CERTIFICATE = "5fcf43c524c48708405bd61f78300a91a4e10ca0ceebfe130c650c7d679f2da5"
-TARGET_SDK = "21"
+TARGET_SDK = "35"
 TOOLS = Path(os.environ.get("ANDROID_HOME", Path.home() / "Library/Android/sdk")) / "build-tools/37.0.0"
 
 

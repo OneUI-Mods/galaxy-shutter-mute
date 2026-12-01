@@ -1,5 +1,4 @@
 // Galaxy Shutter Mute アプリモジュールの build.gradle.kts
-// targetSdk=21 はGalaxy端末のシャッター設定キーにアクセスするために意図的に設定
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -13,10 +12,10 @@ android {
 
     defaultConfig {
         applicationId = "net.ryuya.dev.galaxyshutter.mute"
-        minSdk = 21
-        targetSdk = 21 // Galaxy端末のCSCキーへアクセスするため意図的に低く設定
-        versionCode = 5
-        versionName = "1.1.3"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 6
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -35,15 +34,15 @@ android {
     }
 
     buildFeatures {
+        aidl = true
+        buildConfig = true
         compose = true
-    }
-
-    lint {
-        disable += "ExpiredTargetSdkVersion"
     }
 }
 
 dependencies {
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
     // AndroidX コア
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

@@ -3,20 +3,17 @@
 <img src="design/launcher.svg" width="96" alt="App icon">
 [日本語](README.md) · English
 
-An app for changing Galaxy camera shutter-sound settings. Use [Galaxy Shutter Mute Manager](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager) for installation and permission setup.
+An app for changing Galaxy camera shutter-sound settings.
 
 ## Requirements
 
-Requires a Samsung Galaxy environment with the supported shutter-sound setting. Previous validation covers Android 9–16 / One UI 1–8.5; this README update does not add Android 17 validation. The setting may be unavailable depending on the device, region, and camera-app version.
+Version 1.2 and later require Android 7 or later and Shizuku 13 or later. Setting availability varies by device, region, and camera version. Android 5 and 6 can continue using version 1.1.3.
 
 ## Installation and usage
 
-1. Install the Manager from its [Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases).
-2. Start Shizuku and authorize the Manager.
-3. Use the Manager to install Galaxy Shutter Mute and grant its required permissions.
-4. Open Galaxy Shutter Mute and change the shutter-sound switch.
-
-The app uses older compatibility settings to access the required system setting. New Android versions restrict ordinary installation of this APK, so install it through the Manager.
+1. Install the signed APK from Releases using the standard Android installer.
+2. Start Shizuku and allow access from the Galaxy Shutter Mute screen.
+3. Change the shutter sound switch.
 
 ## Distribution and restoring sound
 
