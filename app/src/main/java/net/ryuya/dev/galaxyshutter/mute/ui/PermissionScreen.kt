@@ -85,5 +85,6 @@ fun PermissionScreen(permissionState: PermissionState, onRetry: () -> Unit, onAu
                 style = MaterialTheme.typography.labelLarge,
             )
         }
+        net.ryuya.dev.galaxyshutter.mute.LicenseDocumentsButton()
     }
 }

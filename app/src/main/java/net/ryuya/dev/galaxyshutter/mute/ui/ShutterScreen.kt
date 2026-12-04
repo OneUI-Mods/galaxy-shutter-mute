@@ -193,6 +193,7 @@ fun ShutterScreen(
                     }
                 }
             }
+            net.ryuya.dev.galaxyshutter.mute.LicenseDocumentsButton()
         }
     }
 }
