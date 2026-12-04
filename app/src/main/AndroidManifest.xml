@@ -43,6 +43,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".LicenseDocumentsActivity" android:exported="false" />
     </application>
 
 </manifest>
