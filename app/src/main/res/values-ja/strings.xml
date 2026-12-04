@@ -3,11 +3,11 @@
 
     <!-- シャッター音トグル画面 -->
     <string name="shutter_sound_label">シャッター音</string>
-    <string name="shutter_sound_description">Galaxy カメラのシャッター音を制御します</string>
-    <string name="shutter_sound_on">シャッター音 ON</string>
-    <string name="shutter_sound_off">シャッター音 OFF</string>
-    <string name="shutter_sound_on_hint">カメラシャッター時に音が鳴ります</string>
-    <string name="shutter_sound_off_hint">カメラシャッター時に音が鳴りません</string>
+    <string name="shutter_sound_description">この端末のカメラのシャッター音</string>
+    <string name="shutter_sound_on">シャッター音 オン</string>
+    <string name="shutter_sound_off">シャッター音 オフ</string>
+    <string name="shutter_sound_on_hint">撮影時に音が鳴ります。</string>
+    <string name="shutter_sound_off_hint">撮影時に音は鳴りません。</string>
 
     <string name="shutter_sound_unavailable">シャッター音の設定を読み取れません</string>
     <string name="shutter_sound_update_failed">シャッター音の設定を変更できませんでした。</string>
@@ -15,9 +15,9 @@
     <!-- 権限案内画面 -->
     <string name="permission_required_title">Shizukuの許可が必要です</string>
     <string name="permission_checking_title">権限を確認中…</string>
-    <string name="permission_retry">権限を再確認する</string>
-    <string name="permission_required_message">シャッター音の設定を変えるには、ShizukuでGalaxy Shutter Muteを許可してください。アクセスはShizukuで見直せます。</string>
-    <string name="shizuku_stopped">Shizukuを起動してください</string>
-    <string name="shizuku_start">Shizuku 13以降を起動して、この画面へ戻ってください。</string>
+    <string name="permission_retry">もう一度確認</string>
+    <string name="permission_required_message">シャッター音の設定を変更するには、ShizukuでGalaxy Shutter Muteを許可してください。アクセスはShizukuで確認できます。</string>
+    <string name="shizuku_stopped">Shizukuが起動していません</string>
+    <string name="shizuku_start">Shizuku 13以降を起動してから、この画面に戻ってください。</string>
     <string name="shizuku_authorize">アクセスを許可</string>
 </resources>

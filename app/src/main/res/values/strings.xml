@@ -2,23 +2,22 @@
     <string name="app_name">Galaxy Shutter Mute</string>
 
     <!-- シャッター音トグル画面 -->
-    <string name="shutter_sound_label">Shutter Sound</string>
-    <string name="shutter_sound_description">Controls the camera shutter sound</string>
-    <string name="shutter_sound_on">Shutter Sound ON</string>
-    <string name="shutter_sound_off">Shutter Sound OFF</string>
-    <string name="shutter_sound_on_hint">Sound plays when taking photos</string>
-    <string name="shutter_sound_off_hint">Silent when taking photos</string>
+    <string name="shutter_sound_label">Shutter sound</string>
+    <string name="shutter_sound_description">Camera shutter sound on this device</string>
+    <string name="shutter_sound_on">Shutter sound on</string>
+    <string name="shutter_sound_off">Shutter sound off</string>
+    <string name="shutter_sound_on_hint">The camera plays a sound when you take a photo.</string>
+    <string name="shutter_sound_off_hint">The camera is silent when you take a photo.</string>
 
-    <string name="shutter_sound_unavailable">Shutter sound setting unavailable</string>
-    <string name="shutter_sound_update_failed">Could not change the shutter sound setting.</string>
+    <string name="shutter_sound_unavailable">Can\'t read the shutter sound setting</string>
+    <string name="shutter_sound_update_failed">Couldn\'t change the shutter sound setting.</string>
 
     <!-- 権限案内画面 -->
     <string name="permission_required_title">Shizuku permission required</string>
     <string name="permission_checking_title">Checking permission…</string>
-    <string name="permission_retry">Re-check Permission</string>
-    <string name="permission_required_message">Allow Galaxy Shutter Mute in Shizuku to change the shutter setting. You can review access in Shizuku.</string>
-    <string name="shizuku_stopped">Start Shizuku</string>
+    <string name="permission_retry">Check again</string>
+    <string name="permission_required_message">Allow Galaxy Shutter Mute in Shizuku to change the shutter sound setting. You can review access in Shizuku.</string>
+    <string name="shizuku_stopped">Shizuku isn\'t running</string>
     <string name="shizuku_start">Start Shizuku 13 or later, then return here.</string>
     <string name="shizuku_authorize">Allow access</string>
 </resources>
-
