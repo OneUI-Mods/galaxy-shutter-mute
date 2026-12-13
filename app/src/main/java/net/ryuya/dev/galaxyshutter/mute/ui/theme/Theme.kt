@@ -11,47 +11,83 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-// Galaxy ブランドカラーをベースにした配色
-private val GalaxyBlue = Color(0xFF1A73E8)
-private val GalaxyDarkBlue = Color(0xFF0D47A1)
-private val GalaxyLightBlue = Color(0xFFBBDEFB)
-
-/** ダークテーマ用カラースキーム */
-private val DarkColorScheme = darkColorScheme(
-    primary = GalaxyLightBlue,
-    onPrimary = Color(0xFF003064),
-    primaryContainer = GalaxyDarkBlue,
-    onPrimaryContainer = GalaxyLightBlue,
-    secondary = Color(0xFFB0BEC5),
-    background = Color(0xFF121212),
-    surface = Color(0xFF1E1E1E),
-    surfaceVariant = Color(0xFF2A2A2A),
+private val LightColorScheme = lightColorScheme(
+    primary = Color(0xFF2463EB),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFDCE6FF),
+    onPrimaryContainer = Color(0xFF001A4D),
+    secondary = Color(0xFF535E78),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFD7E2FF),
+    onSecondaryContainer = Color(0xFF101B32),
+    tertiary = Color(0xFF3E6378),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFC2E8FF),
+    onTertiaryContainer = Color(0xFF001E2C),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+    background = Color(0xFFF8F9FC),
+    surface = Color(0xFFF8F9FC),
+    onSurface = Color(0xFF191C22),
+    onBackground = Color(0xFF191C22),
+    surfaceVariant = Color(0xFFE1E4EE),
+    onSurfaceVariant = Color(0xFF444752),
+    outline = Color(0xFF747782),
+    outlineVariant = Color(0xFFC4C6D2),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF2F4F9),
+    surfaceContainer = Color(0xFFECEEF5),
+    surfaceContainerHigh = Color(0xFFE6E9F1),
+    surfaceContainerHighest = Color(0xFFE0E3EC),
 )
 
-/** ライトテーマ用カラースキーム */
-private val LightColorScheme = lightColorScheme(
-    primary = GalaxyBlue,
-    onPrimary = Color.White,
-    primaryContainer = GalaxyLightBlue,
-    onPrimaryContainer = GalaxyDarkBlue,
-    secondary = Color(0xFF546E7A),
-    background = Color(0xFFF5F8FF),
-    surface = Color.White,
-    surfaceVariant = Color(0xFFE8EEF8),
+private val DarkColorScheme = darkColorScheme(
+    primary = Color(0xFFADC6FF),
+    onPrimary = Color(0xFF002D6F),
+    primaryContainer = Color(0xFF0B44A3),
+    onPrimaryContainer = Color(0xFFDCE6FF),
+    secondary = Color(0xFFBBC6E4),
+    onSecondary = Color(0xFF253048),
+    secondaryContainer = Color(0xFF3B4760),
+    onSecondaryContainer = Color(0xFFD7E2FF),
+    tertiary = Color(0xFFA6CCE3),
+    onTertiary = Color(0xFF093448),
+    tertiaryContainer = Color(0xFF254B60),
+    onTertiaryContainer = Color(0xFFC2E8FF),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    background = Color(0xFF111318),
+    surface = Color(0xFF111318),
+    onSurface = Color(0xFFE2E2E9),
+    onBackground = Color(0xFFE2E2E9),
+    surfaceVariant = Color(0xFF444752),
+    onSurfaceVariant = Color(0xFFC4C6D2),
+    outline = Color(0xFF8E909C),
+    outlineVariant = Color(0xFF444752),
+    surfaceContainerLowest = Color(0xFF0C0E13),
+    surfaceContainerLow = Color(0xFF191C22),
+    surfaceContainer = Color(0xFF1D2026),
+    surfaceContainerHigh = Color(0xFF282A31),
+    surfaceContainerHighest = Color(0xFF33353D),
 )
 
 /**
  * Galaxy Shutter Mute アプリのテーマ
- * Android 12+ では Dynamic Color を使用し、それ以下では Galaxy カラーを使用する
+ * Android 12+ では Dynamic Color を使用し、それ以外では共通の One UI ブルーを使用する
  */
 @Composable
 fun GalaxyShutterMuteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
         // Android 12+ は Dynamic Color（ウォルペーパーから生成）を優先する
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
