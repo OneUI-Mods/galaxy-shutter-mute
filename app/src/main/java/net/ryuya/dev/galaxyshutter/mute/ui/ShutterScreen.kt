@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import net.ryuya.dev.galaxyshutter.mute.R
+import net.ryuya.dev.galaxyshutter.mute.ui.theme.MaterialYouCard
 
 /**
  * メインのシャッター音トグル画面
@@ -193,6 +194,7 @@ fun ShutterScreen(
                     }
                 }
             }
+            MaterialYouCard()
             net.ryuya.dev.galaxyshutter.mute.LicenseDocumentsButton()
         }
     }

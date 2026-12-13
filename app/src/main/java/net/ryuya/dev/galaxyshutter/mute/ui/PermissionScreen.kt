@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import net.ryuya.dev.galaxyshutter.mute.R
+import net.ryuya.dev.galaxyshutter.mute.ui.theme.MaterialYouCard
 
 @Composable
 fun PermissionScreen(permissionState: PermissionState, onRetry: () -> Unit, onAuthorize: () -> Unit) {
@@ -89,6 +90,7 @@ fun PermissionScreen(permissionState: PermissionState, onRetry: () -> Unit, onAu
                 style = MaterialTheme.typography.labelLarge,
             )
         }
+        MaterialYouCard()
         net.ryuya.dev.galaxyshutter.mute.LicenseDocumentsButton()
     }
 }

@@ -1,6 +1,7 @@
 package net.ryuya.dev.galaxyshutter.mute.ui.theme
 
 import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -8,8 +9,11 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.view.WindowCompat
 
 private val LightColorScheme = lightColorScheme(
     primary = Color(0xFF2463EB),
@@ -77,22 +81,32 @@ private val DarkColorScheme = darkColorScheme(
 
 /**
  * Galaxy Shutter Mute アプリのテーマ
- * Android 12+ では Dynamic Color を使用し、それ以外では共通の One UI ブルーを使用する
+ * Android 12 以降で Material You が有効な場合は壁紙の配色を使用する。
  */
 @Composable
 fun GalaxyShutterMuteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = rememberMaterialYouEnabled(),
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
-        // Android 12+ は Dynamic Color（ウォルペーパーから生成）を優先する
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
+    }
+
+    val window = LocalActivity.current?.window
+    SideEffect {
+        if (window != null) {
+            val light = colorScheme.surface.luminance() > 0.5f
+            WindowCompat.getInsetsController(window, window.decorView).apply {
+                isAppearanceLightStatusBars = light
+                isAppearanceLightNavigationBars = light
+            }
+        }
     }
 
     MaterialTheme(
