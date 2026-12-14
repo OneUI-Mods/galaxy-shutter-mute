@@ -1,30 +1,41 @@
 # Galaxy Shutter Mute
 
 <img src="design/launcher.svg" width="96" alt="App icon">
+
 [日本語](README.md) · [English](README.en.md)
 
-Galaxyのカメラのシャッター音設定を切り替えるアプリです。
+Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。
 
-## 対応環境
+## 最新安定版（v1.2.10）の対応環境
 
-1.2以降はAndroid 7以降とShizuku 13以降が必要です。対象設定の利用可否は端末、地域、カメラの版により異なります。Android 5・6では引き続き1.1.3を利用できます。
+- Samsung Galaxy（`arm64-v8a` 専用）
+- Android 7.0 以降（`minSdk 24`、`targetSdk 35`）
+- Shizuku 13 以降
 
-## インストール・使い方
+Android 5・6 では引き続き **v1.1.3** を利用できます。シャッター音の設定を変更できるかどうかは、端末・地域・カメラアプリのバージョンによって異なります。
 
-1. Releasesから署名済みAPKを通常の手順でインストールします。
-2. Shizukuを起動し、Galaxy Shutter Muteの画面でアクセスを許可します。
-3. シャッター音のスイッチを変更します。
+## インストールと使い方
 
-## 配布・停止
+v1.2 以降は通常の Android インストーラで導入します。Shizuku でアプリのアクセスを許可すると、Shizuku 経由で設定を変更できます。
 
-本体の配布物は[Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases)にあります。設定を戻す場合はスイッチをONにしてください。設定が反映されない場合は、対応するカメラアプリを開き直して確認します。
+1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager)、[Galaxy Shutter Mute Manager](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager)、[Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases) のいずれかから署名済みのリリース APK を入手し、インストールします。
+2. Shizuku 13 以降を起動します。
+3. Galaxy Shutter Mute を開き、**「アクセスを許可」** をタップして Shizuku の確認画面で許可します。
+4. **「シャッター音」** スイッチを **OFF** にすると消音できます。音を戻すには **ON** にします。
 
-## 開発者向け・ライセンス
+変更が反映されない場合は、カメラアプリを開き直してください。
 
-ビルド、内部構造、検証方法は[開発者向けガイド](docs/development.md)に分けています。不具合報告は[Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues)へ、端末・OS・対象アプリの版と再現手順を添えてください。
+## 主な機能と改善点
 
-本体のライセンスは[LICENSE](LICENSE)、依存ライブラリの表記はアプリ内または同梱の第三者ライセンスを参照してください。Samsungの公式アプリではありません。
+- **権限案内とシャッター音の状態表示** — 両画面を刷新し、デザインを Material 3 に統一しました。設定の変更が拒否されると、画面にエラーが表示されます。
+- **Material You（Dynamic Color）** — Android 12 以降の対応端末では、スイッチをオンにすると壁紙に合わせてアプリの色が変わります。オフ時や非対応端末では標準のブルーテーマを使用します。
+- **フルスクリーンのライセンス画面** — アプリ本体と Shizuku API を含む利用ライブラリのライセンスを一つの画面にまとめました。名前などで検索し、本文を閲覧・コピーできます。大きな文字サイズにも対応しています。
+- **リリース APK の軽量化** — R8 によるコード縮小とリソース縮小を有効にし、対応 ABI を `arm64-v8a`、収録言語を英語・日本語に限定しました。
 
-[OneUI Modsのアプリ一覧](https://github.com/OneUI-Mods)
+## 不具合報告・開発・ライセンス
 
-[Build environment / ビルド環境](docs/build-environment.md)
+不具合は [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues) にご報告ください。端末名、Android・Galaxy Shutter Mute・カメラアプリの各バージョン、再現手順を添えてください。
+
+- [開発者向けガイド（日本語）](docs/development.md)
+- [ビルド環境](docs/build-environment.md)
+- [アプリ本体の MIT ライセンス](LICENSE)

@@ -1,30 +1,41 @@
 # Galaxy Shutter Mute
 
 <img src="design/launcher.svg" width="96" alt="App icon">
-[日本語](README.md) · English
 
-An app for changing Galaxy camera shutter-sound settings.
+[日本語](README.md) · [English](README.en.md)
 
-## Requirements
+Galaxy Shutter Mute is part of [OneUI Mods](https://github.com/OneUI-Mods). It lets you turn the camera shutter sound on or off on Samsung Galaxy devices. It is not an official Samsung app.
 
-Version 1.2 and later require Android 7 or later and Shizuku 13 or later. Setting availability varies by device, region, and camera version. Android 5 and 6 can continue using version 1.1.3.
+## Requirements for the latest stable release (v1.2.10)
+
+- A Samsung Galaxy device (`arm64-v8a` only)
+- Android 7.0 or later (`minSdk 24`, `targetSdk 35`)
+- Shizuku 13 or later
+
+On Android 5 and 6, you can still use **v1.1.3**. Whether you can change the shutter sound setting depends on your device, region, and camera app version.
 
 ## Installation and usage
 
-1. Install the signed APK from Releases using the standard Android installer.
-2. Start Shizuku and allow access from the Galaxy Shutter Mute screen.
-3. Change the shutter sound switch.
+Starting with v1.2, you install the app with the standard Android installer. Once you grant access, the app changes the setting through Shizuku.
 
-## Distribution and restoring sound
+1. Download and install the signed release APK from [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager), [Galaxy Shutter Mute Manager](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager), or [Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases).
+2. Start Shizuku 13 or later.
+3. Open Galaxy Shutter Mute, tap **Allow access**, and approve the request in Shizuku.
+4. Set the **Shutter sound** switch to **OFF** to mute the shutter. Set it to **ON** to restore the sound.
 
-The app's downloads are in [Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases). Turn the switch ON to restore sound. If a change does not take effect, reopen the supported camera app and check again.
+If the change does not take effect, reopen the camera app.
 
-## Development and licenses
+## Features and improvements
 
-Build instructions, architecture, and verification are in the [developer guide (Japanese)](docs/development.md). Report problems through [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues), including device, OS and target-app versions, and reproduction steps.
+- **Permission guidance and shutter sound status** — Both screens now share a redesigned Material 3 interface. If the device rejects a change, the app displays an error on screen.
+- **Material You (Dynamic Color)** — On supported devices running Android 12 or later, turn on the switch to match the app’s colors to your wallpaper. The app uses the default blue theme when the switch is off or the device does not support dynamic color.
+- **Full-screen license viewer** — A single screen lists licenses for the app and its libraries, including the Shizuku API. You can search by name, read the full text, and copy it. The viewer also supports large text sizes.
+- **Smaller release APK** — The release build uses R8 code shrinking and resource shrinking. It includes only the `arm64-v8a` ABI and English and Japanese language resources.
 
-See [LICENSE](LICENSE) for the app's license and the in-app or bundled notices for dependencies. This is not an official Samsung app.
+## Bug reports, development, and license
 
-[OneUI Mods app catalog](https://github.com/OneUI-Mods)
+Please report bugs in [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues). Include your device model, the versions of Android, Galaxy Shutter Mute, and the camera app, and steps to reproduce the problem.
 
-[Build environment / ビルド環境](docs/build-environment.md)
+- [Developer guide (Japanese)](docs/development.md)
+- [Build environment](docs/build-environment.md)
+- [MIT license for the app](LICENSE)
