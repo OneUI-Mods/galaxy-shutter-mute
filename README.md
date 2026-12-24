@@ -6,7 +6,7 @@
 
 Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。
 
-## 最新安定版（v1.2.10）の対応環境
+## 最新安定版（v1.2.11）の対応環境
 
 - Samsung Galaxy（`arm64-v8a` 専用）
 - Android 7.0 以降（`minSdk 24`、`targetSdk 35`）
