@@ -6,7 +6,7 @@
 
 Galaxy Shutter Mute is part of [OneUI Mods](https://github.com/OneUI-Mods). It lets you turn the camera shutter sound on or off on Samsung Galaxy devices. It is not an official Samsung app.
 
-## Requirements for the latest stable release (v1.2.11)
+## Requirements for the latest stable release (v1.2.12)
 
 - A Samsung Galaxy device (`arm64-v8a` only)
 - Android 7.0 or later (`minSdk 24`, `targetSdk 35`)
