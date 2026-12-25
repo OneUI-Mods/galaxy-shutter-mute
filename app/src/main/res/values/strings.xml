@@ -8,6 +8,11 @@
     <string name="shutter_sound_off">Shutter sound off</string>
     <string name="shutter_sound_on_hint">The camera plays a sound when you take a photo.</string>
     <string name="shutter_sound_off_hint">The camera is silent when you take a photo.</string>
+    <string name="shutter_sound_undefined">Shutter sound is unset</string>
+    <string name="shutter_sound_invalid">Invalid shutter sound setting</string>
+    <string name="shutter_sound_choose">The current state is unknown. To change the setting, choose a value below.</string>
+    <string name="shutter_sound_set_on">Set to on</string>
+    <string name="shutter_sound_set_off">Set to off</string>
 
     <string name="shutter_sound_unavailable">Can\'t read the shutter sound setting</string>
     <string name="shutter_sound_update_failed">Couldn\'t change the shutter sound setting.</string>
@@ -20,4 +25,8 @@
     <string name="shizuku_stopped">Shizuku isn\'t running</string>
     <string name="shizuku_start">Start Shizuku 13 or later, then return here.</string>
     <string name="shizuku_authorize">Allow access</string>
+    <string name="permission_denied_title">Grant access in Shizuku</string>
+    <string name="permission_denied_message">This app can\'t request permission again. Open the app management screen in Shizuku, enable Galaxy Shutter Mute, then return here.</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_open_failed">Couldn\'t open Shizuku. Open it from your app list.</string>
 </resources>

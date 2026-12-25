@@ -17,8 +17,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
@@ -29,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -37,12 +36,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import net.ryuya.dev.galaxyshutter.mute.ui.theme.GalaxyShutterMuteTheme
 
+private const val EXTRA_DYNAMIC_COLOR = "dynamicColor"
+private val licenseBodies = ConcurrentHashMap<String, String>()
+
 @Composable
-internal fun LicenseDocumentsButton() {
+internal fun LicenseDocumentsButton(dynamicColor: Boolean) {
     val context = LocalContext.current
-    TextButton(onClick = { context.startActivity(Intent(context, LicenseDocumentsActivity::class.java)) }) {
+    TextButton(onClick = {
+        val intent = Intent(context, LicenseDocumentsActivity::class.java)
+            .putExtra(EXTRA_DYNAMIC_COLOR, dynamicColor)
+        context.startActivity(intent)
+    }) {
         Text(stringResource(R.string.license_documents_title))
     }
 }
@@ -57,11 +66,11 @@ private data class Document(
 )
 
 class LicenseDocumentsActivity : ComponentActivity() {
-    override fun onCreate(state: Bundle?) {
-        super.onCreate(state)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            GalaxyShutterMuteTheme {
+            GalaxyShutterMuteTheme(dynamicColor = intent.getBooleanExtra(EXTRA_DYNAMIC_COLOR, false)) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
                     Box(contentAlignment = Alignment.TopCenter) { Reader() }
                 }
@@ -72,12 +81,29 @@ class LicenseDocumentsActivity : ComponentActivity() {
     private fun documents() = listOf(
         Document(
             getString(R.string.app_name), packageName, "MIT", "ui-licenses/project.txt",
-            packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(), project = true,
+            BuildConfig.VERSION_NAME, project = true,
         ),
         Document("Shizuku API", "dev.rikka.shizuku:api", "MIT", "licenses/Shizuku-API.txt", "13.1.5"),
         Document("AndroidX", "androidx", "Apache-2.0", "ui-licenses/apache.txt"),
         Document("Jetpack Compose", "androidx.compose", "Apache-2.0", "ui-licenses/apache.txt"),
     )
+
+    /** 同一の本文はライブラリ間で共有し、読み込み失敗時には次回の表示で再試行する。 */
+    @Composable
+    private fun licenseBody(asset: String): Result<String>? = key(asset) {
+        val result by produceState<Result<String>?>(initialValue = null) {
+            value = withContext(Dispatchers.IO) {
+                try {
+                    Result.success(licenseBodies.getOrPut(asset) {
+                        assets.open(asset).bufferedReader().use { it.readText() }
+                    })
+                } catch (error: IOException) {
+                    Result.failure(error)
+                }
+            }
+        }
+        result
+    }
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
@@ -90,15 +116,8 @@ class LicenseDocumentsActivity : ComponentActivity() {
         val indexScroll = rememberScrollState()
         val goBack = { if (current == null) finish() else selected = null }
         BackHandler(enabled = current != null) { selected = null }
-        val body = remember(current) {
-            current?.let {
-                try {
-                    assets.open(it.asset).bufferedReader().use { reader -> reader.readText() }
-                } catch (_: IOException) {
-                    null
-                }
-            }
-        }
+        val result = current?.let { licenseBody(it.asset) }
+        val body = result?.getOrNull()
         Scaffold(
             modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().imePadding(),
             containerColor = MaterialTheme.colorScheme.surface,
@@ -123,7 +142,7 @@ class LicenseDocumentsActivity : ComponentActivity() {
                                 clipboard.setPrimaryClip(ClipData.newPlainText(current.title, body))
                                 Toast.makeText(this@LicenseDocumentsActivity, R.string.license_copied, Toast.LENGTH_SHORT).show()
                             }) {
-                                Icon(Icons.Outlined.ContentCopy, stringResource(R.string.license_copy_action))
+                                Icon(painterResource(R.drawable.ic_content_copy), stringResource(R.string.license_copy_action))
                             }
                         }
                     },
@@ -141,6 +160,8 @@ class LicenseDocumentsActivity : ComponentActivity() {
                         focus.clearFocus()
                         selected = it.id
                     }
+                } else if (result == null) {
+                    CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                 } else {
                     Detail(current, body)
                 }
@@ -224,7 +245,7 @@ private fun Section(title: String, entries: List<Document>, open: (Document) -> 
                                 Text(document.title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
                                 Metadata(document, detail = false)
                             }
-                            Icon(Icons.Rounded.ChevronRight, null, Modifier.size(20.dp), tint = colors.onSurfaceVariant)
+                            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(20.dp), tint = colors.onSurfaceVariant)
                         }
                     }
                 }

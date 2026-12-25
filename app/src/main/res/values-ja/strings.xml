@@ -8,6 +8,11 @@
     <string name="shutter_sound_off">シャッター音 オフ</string>
     <string name="shutter_sound_on_hint">撮影時に音が鳴ります。</string>
     <string name="shutter_sound_off_hint">撮影時に音は鳴りません。</string>
+    <string name="shutter_sound_undefined">シャッター音は未設定です</string>
+    <string name="shutter_sound_invalid">シャッター音の設定値が不正です</string>
+    <string name="shutter_sound_choose">現在のオン・オフは不明です。変更する場合は設定する値を選んでください。</string>
+    <string name="shutter_sound_set_on">オンに設定</string>
+    <string name="shutter_sound_set_off">オフに設定</string>
 
     <string name="shutter_sound_unavailable">シャッター音の設定を読み取れません</string>
     <string name="shutter_sound_update_failed">シャッター音の設定を変更できませんでした。</string>
@@ -20,4 +25,8 @@
     <string name="shizuku_stopped">Shizukuが起動していません</string>
     <string name="shizuku_start">Shizuku 13以降を起動してから、この画面に戻ってください。</string>
     <string name="shizuku_authorize">アクセスを許可</string>
+    <string name="permission_denied_title">Shizukuで許可してください</string>
+    <string name="permission_denied_message">この画面からは再度許可を求められません。Shizukuのアプリ管理画面で「Galaxy Shutter Mute」をオンにしてから、ここに戻ってください。</string>
+    <string name="shizuku_open">Shizukuを開く</string>
+    <string name="shizuku_open_failed">Shizukuを開けませんでした。アプリ一覧から開いてください。</string>
 </resources>

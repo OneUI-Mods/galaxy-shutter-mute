@@ -86,7 +86,7 @@ private val DarkColorScheme = darkColorScheme(
 @Composable
 fun GalaxyShutterMuteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = rememberMaterialYouEnabled(),
+    dynamicColor: Boolean,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
