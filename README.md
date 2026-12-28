@@ -2,11 +2,11 @@
 
 <img src="design/launcher.svg" width="96" alt="App icon">
 
-[日本語](README.md) · [English](README.en.md)
+[**日本語**](README.md) · [English](README.en.md) · [한국어](docs/README.ko.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [Русский](docs/README.ru.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Bahasa Indonesia](docs/README.id.md) · [Türkçe](docs/README.tr.md) · [Español](docs/README.es.md)
 
 Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。
 
-## 最新安定版（v1.2.12）の対応環境
+## 対応環境
 
 - Samsung Galaxy（`arm64-v8a` 専用）
 - Android 7.0 以降（`minSdk 24`、`targetSdk 35`）
@@ -27,10 +27,18 @@ v1.2 以降は通常の Android インストーラで導入します。Shizuku �
 
 ## 主な機能と改善点
 
-- **権限案内とシャッター音の状態表示** — 両画面を刷新し、デザインを Material 3 に統一しました。設定の変更が拒否されると、画面にエラーが表示されます。
+- **権限案内とシャッター音の状態表示** — 両画面を刷新し、デザインを Material 3 に統一しました。Android 15 以降の Edge-to-Edge 表示にも対応し、システムバーと重ならないレイアウトを維持します。設定の変更が拒否されると、画面にエラーが表示されます。
 - **Material You（Dynamic Color）** — Android 12 以降の対応端末では、スイッチをオンにすると壁紙に合わせてアプリの色が変わります。オフ時や非対応端末では標準のブルーテーマを使用します。
 - **フルスクリーンのライセンス画面** — アプリ本体と Shizuku API を含む利用ライブラリのライセンスを一つの画面にまとめました。名前などで検索し、本文を閲覧・コピーできます。大きな文字サイズにも対応しています。
-- **リリース APK の軽量化** — R8 によるコード縮小とリソース縮小を有効にし、対応 ABI を `arm64-v8a`、収録言語を英語・日本語に限定しました。
+- **リリース APK の軽量化** — R8 によるコード縮小とリソース縮小を有効にし、対応 ABI を `arm64-v8a`、収録言語を対応 10 ロケールに限定しています。
+
+## 対応言語
+
+以下の全 10 言語に対応しています。
+
+- 日本語 / English / 한국어 / 简体中文 / 繁體中文 / Русский / Português (Brasil) / Bahasa Indonesia / Türkçe / Español
+
+Android 13 以降の端末では、OS の **「設定」→「アプリ」→「アプリの言語」** からアプリ単体の表示言語を変更できます（`android:localeConfig` 対応）。
 
 ## 不具合報告・開発・ライセンス
 
