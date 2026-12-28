@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="license_documents_title">開放原始碼授權</string>
+    <string name="license_cannot_read">無法開啟此授權文件。</string>
+</resources>

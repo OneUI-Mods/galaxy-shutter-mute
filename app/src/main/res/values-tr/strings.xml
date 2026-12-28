@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galaxy Shutter Mute</string>
+
+    <!-- シャッター音トグル画面 -->
+    <string name="shutter_sound_label">Deklanşör sesi</string>
+    <string name="shutter_sound_description">Bu cihazdaki kamera deklanşör sesi</string>
+    <string name="shutter_sound_on">Deklanşör sesi açık</string>
+    <string name="shutter_sound_off">Deklanşör sesi kapalı</string>
+    <string name="shutter_sound_on_hint">Fotoğraf çekerken kamera ses çıkarır.</string>
+    <string name="shutter_sound_off_hint">Fotoğraf çekerken kamera sessiz kalır.</string>
+    <string name="shutter_sound_undefined">Deklanşör sesi ayarlanmamış</string>
+    <string name="shutter_sound_invalid">Geçersiz deklanşör sesi ayarı</string>
+    <string name="shutter_sound_choose">Geçerli durum bilinmiyor. Ayarı değiştirmek için aşağıdan bir değer seçin.</string>
+    <string name="shutter_sound_set_on">Açık yap</string>
+    <string name="shutter_sound_set_off">Kapalı yap</string>
+
+    <string name="shutter_sound_unavailable">Deklanşör sesi ayarı okunamıyor</string>
+    <string name="shutter_sound_update_failed">Deklanşör sesi ayarı değiştirilemedi.</string>
+
+    <!-- 権限案内画面 -->
+    <string name="permission_required_title">Shizuku izni gerekli</string>
+    <string name="permission_checking_title">İzin kontrol ediliyor…</string>
+    <string name="permission_retry">Tekrar kontrol et</string>
+    <string name="permission_required_message">Deklanşör sesi ayarını değiştirmek için Shizuku içinde Galaxy Shutter Mute uygulamasına izin verin. Erişimi Shizuku içinden inceleyebilirsiniz.</string>
+    <string name="shizuku_stopped">Shizuku çalışmıyor</string>
+    <string name="shizuku_start">Shizuku 13 veya sonraki bir sürümü başlatın, ardından buraya dönün.</string>
+    <string name="shizuku_authorize">Erişime izin ver</string>
+    <string name="permission_denied_title">Shizuku içinde erişim izni verin</string>
+    <string name="permission_denied_message">Bu uygulama tekrar izin isteyemez. Shizuku içindeki uygulama yönetimi ekranını açın, Galaxy Shutter Mute uygulamasını etkinleştirin ve buraya dönün.</string>
+    <string name="shizuku_open">Shizuku uygulamasını aç</string>
+    <string name="shizuku_open_failed">Shizuku açılamadı. Uygulama listenizden açın.</string>
+</resources>

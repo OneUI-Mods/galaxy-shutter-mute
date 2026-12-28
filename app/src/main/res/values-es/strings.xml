@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galaxy Shutter Mute</string>
+
+    <!-- シャッター音トグル画面 -->
+    <string name="shutter_sound_label">Sonido del obturador</string>
+    <string name="shutter_sound_description">Sonido del obturador de la cámara en este dispositivo</string>
+    <string name="shutter_sound_on">Sonido del obturador activado</string>
+    <string name="shutter_sound_off">Sonido del obturador desactivado</string>
+    <string name="shutter_sound_on_hint">La cámara emite un sonido al tomar una foto.</string>
+    <string name="shutter_sound_off_hint">La cámara permanece en silencio al tomar una foto.</string>
+    <string name="shutter_sound_undefined">Sonido del obturador sin configurar</string>
+    <string name="shutter_sound_invalid">Configuración de sonido del obturador no válida</string>
+    <string name="shutter_sound_choose">Se desconoce el estado actual. Para cambiar el ajuste, elige un valor a continuación.</string>
+    <string name="shutter_sound_set_on">Activar</string>
+    <string name="shutter_sound_set_off">Desactivar</string>
+
+    <string name="shutter_sound_unavailable">No se puede leer el ajuste del sonido del obturador</string>
+    <string name="shutter_sound_update_failed">No se pudo cambiar el ajuste del sonido del obturador.</string>
+
+    <!-- 権限案内画面 -->
+    <string name="permission_required_title">Se requiere permiso de Shizuku</string>
+    <string name="permission_checking_title">Comprobando permiso…</string>
+    <string name="permission_retry">Comprobar de nuevo</string>
+    <string name="permission_required_message">Permite Galaxy Shutter Mute en Shizuku para cambiar el sonido del obturador. Puedes revisar el acceso en Shizuku.</string>
+    <string name="shizuku_stopped">Shizuku no se está ejecutando</string>
+    <string name="shizuku_start">Inicia Shizuku 13 o posterior y vuelve aquí.</string>
+    <string name="shizuku_authorize">Permitir acceso</string>
+    <string name="permission_denied_title">Concede acceso en Shizuku</string>
+    <string name="permission_denied_message">Esta app no puede solicitar permiso de nuevo. Abre la gestión de apps en Shizuku, activa Galaxy Shutter Mute y vuelve aquí.</string>
+    <string name="shizuku_open">Abrir Shizuku</string>
+    <string name="shizuku_open_failed">No se pudo abrir Shizuku. Ábrelo desde tu lista de apps.</string>
+</resources>

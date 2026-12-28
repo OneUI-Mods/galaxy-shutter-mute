@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galaxy Shutter Mute</string>
+
+    <!-- シャッター音トグル画面 -->
+    <string name="shutter_sound_label">Звук затвора</string>
+    <string name="shutter_sound_description">Звук затвора камеры на этом устройстве</string>
+    <string name="shutter_sound_on">Звук затвора включён</string>
+    <string name="shutter_sound_off">Звук затвора выключен</string>
+    <string name="shutter_sound_on_hint">Камера воспроизводит звук при съёмке фото.</string>
+    <string name="shutter_sound_off_hint">Камера не издаёт звук при съёмке фото.</string>
+    <string name="shutter_sound_undefined">Звук затвора не задан</string>
+    <string name="shutter_sound_invalid">Недопустимая настройка звука затвора</string>
+    <string name="shutter_sound_choose">Текущее состояние неизвестно. Чтобы изменить настройку, выберите значение ниже.</string>
+    <string name="shutter_sound_set_on">Включить</string>
+    <string name="shutter_sound_set_off">Выключить</string>
+
+    <string name="shutter_sound_unavailable">Не удалось прочитать настройку звука затвора</string>
+    <string name="shutter_sound_update_failed">Не удалось изменить настройку звука затвора.</string>
+
+    <!-- 権限案内画面 -->
+    <string name="permission_required_title">Требуется разрешение Shizuku</string>
+    <string name="permission_checking_title">Проверка разрешения…</string>
+    <string name="permission_retry">Проверить снова</string>
+    <string name="permission_required_message">Разрешите Galaxy Shutter Mute в Shizuku, чтобы изменять настройку звука затвора. Права доступа можно проверить в Shizuku.</string>
+    <string name="shizuku_stopped">Shizuku не запущен</string>
+    <string name="shizuku_start">Запустите Shizuku 13 или новее, затем вернитесь сюда.</string>
+    <string name="shizuku_authorize">Разрешить доступ</string>
+    <string name="permission_denied_title">Предоставьте доступ в Shizuku</string>
+    <string name="permission_denied_message">Приложение не может запросить разрешение повторно. Откройте список приложений в Shizuku, включите Galaxy Shutter Mute и вернитесь сюда.</string>
+    <string name="shizuku_open">Открыть Shizuku</string>
+    <string name="shizuku_open_failed">Не удалось открыть Shizuku. Откройте его из списка приложений.</string>
+</resources>

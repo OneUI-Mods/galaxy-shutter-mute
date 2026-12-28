@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galaxy Shutter Mute</string>
+
+    <!-- シャッター音トグル画面 -->
+    <string name="shutter_sound_label">Suara rana</string>
+    <string name="shutter_sound_description">Suara rana kamera di perangkat ini</string>
+    <string name="shutter_sound_on">Suara rana aktif</string>
+    <string name="shutter_sound_off">Suara rana nonaktif</string>
+    <string name="shutter_sound_on_hint">Kamera mengeluarkan suara saat Anda mengambil foto.</string>
+    <string name="shutter_sound_off_hint">Kamera senyap saat Anda mengambil foto.</string>
+    <string name="shutter_sound_undefined">Suara rana belum diatur</string>
+    <string name="shutter_sound_invalid">Pengaturan suara rana tidak valid</string>
+    <string name="shutter_sound_choose">Status saat ini tidak diketahui. Untuk mengubah pengaturan, pilih nilai di bawah ini.</string>
+    <string name="shutter_sound_set_on">Aktifkan</string>
+    <string name="shutter_sound_set_off">Nonaktifkan</string>
+
+    <string name="shutter_sound_unavailable">Tidak dapat membaca pengaturan suara rana</string>
+    <string name="shutter_sound_update_failed">Tidak dapat mengubah pengaturan suara rana.</string>
+
+    <!-- 権限案内画面 -->
+    <string name="permission_required_title">Izin Shizuku diperlukan</string>
+    <string name="permission_checking_title">Memeriksa izin…</string>
+    <string name="permission_retry">Periksa lagi</string>
+    <string name="permission_required_message">Izinkan Galaxy Shutter Mute di Shizuku untuk mengubah pengaturan suara rana. Anda dapat meninjau akses di Shizuku.</string>
+    <string name="shizuku_stopped">Shizuku tidak berjalan</string>
+    <string name="shizuku_start">Jalankan Shizuku 13 atau versi lebih baru, lalu kembali ke sini.</string>
+    <string name="shizuku_authorize">Izinkan akses</string>
+    <string name="permission_denied_title">Berikan akses di Shizuku</string>
+    <string name="permission_denied_message">Aplikasi ini tidak dapat meminta izin lagi. Buka layar manajemen aplikasi di Shizuku, aktifkan Galaxy Shutter Mute, lalu kembali ke sini.</string>
+    <string name="shizuku_open">Buka Shizuku</string>
+    <string name="shizuku_open_failed">Tidak dapat membuka Shizuku. Buka dari daftar aplikasi Anda.</string>
+</resources>
