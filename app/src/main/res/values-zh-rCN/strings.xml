@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Galaxy Shutter Mute</string>
+
+    <!-- シャッター音トグル画面 -->
+    <string name="shutter_sound_label">快门声</string>
+    <string name="shutter_sound_description">此设备的相机快门声</string>
+    <string name="shutter_sound_on">快门声已开启</string>
+    <string name="shutter_sound_off">快门声已关闭</string>
+    <string name="shutter_sound_on_hint">拍照时，相机会发出快门声。</string>
+    <string name="shutter_sound_off_hint">拍照时，相机不会发出快门声。</string>
+    <string name="shutter_sound_undefined">尚未设置快门声</string>
+    <string name="shutter_sound_invalid">快门声设置值无效</string>
+    <string name="shutter_sound_choose">无法确定快门声当前是否已开启。如需更改设置，请选择下方的选项。</string>
+    <string name="shutter_sound_set_on">开启快门声</string>
+    <string name="shutter_sound_set_off">关闭快门声</string>
+
+    <string name="shutter_sound_unavailable">无法读取快门声设置</string>
+    <string name="shutter_sound_update_failed">未能更改快门声设置。</string>
+
+    <!-- 権限案内画面 -->
+    <string name="permission_required_title">需要 Shizuku 授权</string>
+    <string name="permission_checking_title">正在检查权限…</string>
+    <string name="permission_retry">重新检查</string>
+    <string name="permission_required_message">要更改快门声设置，请在 Shizuku 中为 Galaxy Shutter Mute 授权。你可以在 Shizuku 中查看授权状态。</string>
+    <string name="shizuku_stopped">Shizuku 未运行</string>
+    <string name="shizuku_start">请先启动 Shizuku 13 或更高版本，然后返回此页面。</string>
+    <string name="shizuku_authorize">允许访问</string>
+    <string name="permission_denied_title">请在 Shizuku 中授权</string>
+    <string name="permission_denied_message">此应用无法再次请求权限。请在 Shizuku 的应用管理页面中打开 Galaxy Shutter Mute 的开关，然后返回此页面。</string>
+    <string name="shizuku_open">打开 Shizuku</string>
+    <string name="shizuku_open_failed">无法打开 Shizuku。请从应用列表中打开。</string>
+</resources>

@@ -14,8 +14,8 @@ android {
         applicationId = "net.ryuya.dev.galaxyshutter.mute"
         minSdk = 24
         targetSdk = 35
-        versionCode = 19
-        versionName = "1.2.13"
+        versionCode = 20
+        versionName = "1.2.14"
 
         ndk {
             // 64bit arm64-v8a 端末向けのため不要 ABI の .so を除外する
@@ -24,8 +24,8 @@ android {
     }
 
     androidResources {
-        // 対応ロケール（英語・日本語）のみを APK に収録する
-        localeFilters += listOf("en", "ja")
+        // 対応ロケール（英語・日本語・韓国語・簡体字中国語）のみを APK に収録する
+        localeFilters += listOf("en", "ja", "ko", "zh-rCN")
     }
 
     dependenciesInfo {
