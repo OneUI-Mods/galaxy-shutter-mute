@@ -47,3 +47,9 @@ Android 5 和 6 设备可继续使用 **v1.1.3**。能否更改快门音设置�
 - [开发者指南（日语）](development.md)
 - [构建环境](build-environment.md)
 - [应用本体 MIT 许可协议](../LICENSE)
+
+## 支持开发
+
+如果这个项目对你有帮助，欢迎通过 [GitHub Sponsors](https://github.com/sponsors/ryuya0124) 支持我的开发工作。
+
+[![支持开发](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ryuya0124)

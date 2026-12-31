@@ -47,3 +47,9 @@ Please report bugs in [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute
 - [Developer guide (Japanese)](docs/development.md)
 - [Build environment](docs/build-environment.md)
 - [MIT license for the app](LICENSE)
+
+## Support development
+
+If this project helps you, consider supporting my work on [GitHub Sponsors](https://github.com/sponsors/ryuya0124).
+
+[![Support development](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ryuya0124)

@@ -47,3 +47,9 @@ Hataları cihaz modeli, Android, Galaxy Shutter Mute ve kamera uygulaması sür�
 - [Geliştirici kılavuzu (Japonca)](development.md)
 - [Derleme ortamı](build-environment.md)
 - [Uygulama için MIT lisansı](../LICENSE)
+
+## Geliştirmeye destek olun
+
+Bu projeyi yararlı bulduysanız çalışmalarıma [GitHub Sponsors](https://github.com/sponsors/ryuya0124) üzerinden destek olabilirsiniz.
+
+[![Geliştirmeye destek olun](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ryuya0124)
